@@ -6,9 +6,9 @@ Given a behavioral profile and a query, FINDERS returns a compact, L2-normalized
 
 ## Unified and Adaptive Modes
 
-| Mode     | Query                                  | Routing                            | Representation                                   |
-| -------- | -------------------------------------- | ---------------------------------- | ------------------------------------------------ |
-| Unified  | A generic query shared by all tasks    | Disabled with `gamma=0`            | One stable embedding reusable across tasks       |
+| Mode | Query | Routing | Representation |
+|---|---|---|---|
+| Unified | A generic query shared by all tasks | Disabled with `gamma=0` | One stable embedding reusable across tasks |
 | Adaptive | A query describing the target scenario | Query-conditioned residual routing | A task-aware view of the same behavioral profile |
 
 Both modes use the same behavioral inputs, slots, encoder, and output interface. Routing adds scenario-relevant emphasis to the unified base path instead of replacing or pruning it. Different queries can therefore produce different views of one profile while retaining a common representation space.
