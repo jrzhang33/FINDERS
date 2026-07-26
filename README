@@ -19,7 +19,6 @@ Python 3.9 or newer and PyTorch 2.1 or newer are required.
 
 ```bash
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
 python train.py --stage both --steps 2
 python infer.py
 python infer.py --router
