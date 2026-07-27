@@ -1,11 +1,11 @@
 import torch
 from torch import nn
 
-from .config import DistarConfig
+from .config import FINDERSConfig
 
 
 class BidirectionalBackbone(nn.Module):
-    def __init__(self, config: DistarConfig):
+    def __init__(self, config: FINDERSConfig):
         super().__init__()
         self.config = config
         self.token_embedding = nn.Embedding(

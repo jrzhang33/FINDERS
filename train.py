@@ -3,7 +3,7 @@ import json
 
 import torch
 
-from distar import DiStaR, DistarConfig, make_synthetic_batch
+from FINDERS import FINDERS, FINDERSConfig, make_synthetic_batch
 
 
 def parse_args():
@@ -29,7 +29,7 @@ def run_step(model, batch, optimizer, stage, seed, slot_weight):
 def main():
     args = parse_args()
     torch.manual_seed(args.seed)
-    config = DistarConfig(
+    config = FINDERSConfig(
         vocab_size=512,
         hidden_size=64,
         num_heads=4,
@@ -41,7 +41,7 @@ def main():
         max_sequence_length=256,
     )
     device = torch.device(args.device)
-    model = DiStaR(config).to(device)
+    model = FINDERS(config).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=2e-4)
     stages = ("stage1", "stage2") if args.stage == "both" else (args.stage,)
     history = []

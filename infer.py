@@ -2,7 +2,7 @@ import argparse
 
 import torch
 
-from distar import BehaviorQABatch, DiStaR, DistarConfig, make_synthetic_batch
+from FINDERS import BehaviorQABatch, FINDERS, FINDERSConfig, make_synthetic_batch
 
 
 def parse_args():
@@ -17,7 +17,7 @@ def parse_args():
 def main():
     args = parse_args()
     torch.manual_seed(args.seed)
-    config = DistarConfig(
+    config = FINDERSConfig(
         vocab_size=512,
         hidden_size=64,
         num_heads=4,
@@ -30,7 +30,7 @@ def main():
         dropout=0.0,
     )
     device = torch.device(args.device)
-    model = DiStaR(config).to(device).eval()
+    model = FINDERS(config).to(device).eval()
     batch = make_synthetic_batch(config, args.batch_size, args.seed, 0.2).to(device)
     inference_batch = BehaviorQABatch(
         behaviors=batch.behaviors,

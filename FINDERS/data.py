@@ -3,7 +3,7 @@ from typing import Dict, Optional
 
 import torch
 
-from .config import DistarConfig
+from .config import FINDERSConfig
 
 
 MODALITIES = ("Bill", "SPM", "Tabular", "MiniPro", "Search", "App")
@@ -16,7 +16,7 @@ class BehaviorQABatch:
     answer: Optional[torch.Tensor]
     modality_mask: torch.Tensor
 
-    def validate(self, config: DistarConfig, require_answer: bool = True):
+    def validate(self, config: FINDERSConfig, require_answer: bool = True):
         if set(self.behaviors) != set(MODALITIES):
             raise ValueError("behaviors must contain exactly the six declared modalities")
         if self.query.ndim != 2:
@@ -61,7 +61,7 @@ class BehaviorQABatch:
 
 
 def make_synthetic_batch(
-    config: DistarConfig,
+    config: FINDERSConfig,
     batch_size: int = 4,
     seed: int = 0,
     missing_probability: float = 0.0,

@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
-class DistarConfig:
+class FINDERSConfig:
     vocab_size: int = 32000
     hidden_size: int = 256
     num_heads: int = 8

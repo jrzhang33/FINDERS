@@ -1,12 +1,12 @@
-from .config import DistarConfig
+from .config import FINDERSConfig
 from .data import BehaviorQABatch, MODALITIES, make_synthetic_batch
-from .model import DiStaR, Stage1Output, Stage2Output
+from .model import FINDERS, Stage1Output, Stage2Output
 
 
 __all__ = [
     "BehaviorQABatch",
-    "DiStaR",
-    "DistarConfig",
+    "FINDERS",
+    "FINDERSConfig",
     "MODALITIES",
     "Stage1Output",
     "Stage2Output",
