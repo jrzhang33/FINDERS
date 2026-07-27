@@ -6,7 +6,7 @@ import torch.nn.functional as F
 from torch import nn
 
 from .backbone import BidirectionalBackbone
-from .config import DistarConfig
+from .config import FINDERSConfig
 from .data import BehaviorQABatch, MODALITIES
 from .losses import slot_geometry_loss, symmetric_contrastive_loss
 
@@ -56,8 +56,8 @@ class Stage2Output:
     loss: torch.Tensor
 
 
-class DiStaR(nn.Module):
-    def __init__(self, config: DistarConfig):
+class FINDERS(nn.Module):
+    def __init__(self, config: FINDERSConfig):
         super().__init__()
         self.config = config
         self.backbone = BidirectionalBackbone(config)
