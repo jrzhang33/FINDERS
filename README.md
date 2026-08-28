@@ -4,7 +4,7 @@
 
 FINDERS is built on the diffusion language model backbone [`dllm-hub/Qwen2.5-Coder-0.5B-Instruct-diffusion-mdlm-v0.1`](https://huggingface.co/dllm-hub/Qwen2.5-Coder-0.5B-Instruct-diffusion-mdlm-v0.1), which is downloaded from Hugging Face during model initialization.
 
-Given a behavioral profile and a query, FINDERS returns a compact, L2-normalized, 128-dimensional representation. The same encoder supports both shared representation services and scenario-specific prediction without maintaining separate models or feature stores.
+Given a behavioral profile and a query, FINDERS returns a compact, 128-dimensional representation. The same encoder supports both shared representation services and scenario-specific prediction without maintaining separate models or feature stores.
 
 ## Unified and Adaptive Modes
 
